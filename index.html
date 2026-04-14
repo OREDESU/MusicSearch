@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カラオケ曲リスト</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div id="home" class="scene active">
+            <h1>🎤 My Karaoke</h1>
+            <button class="home-btn-add" onclick="show('add')">曲を追加</button>
+            <button class="home-btn-list" onclick="show('list')">曲一覧</button>
+            <button class="home-btn-random" onclick="show('random')">ルーレット</button>
+        </div>
+
+        <div id="add" class="scene">
+            <h1>曲を追加</h1>
+            <input id="title" placeholder="曲名">
+            <input id="artist" placeholder="作曲者">
+            <button onclick="addSong()">追加</button>
+            <button onclick="show('home')">戻る</button>
+        </div>
+
+        <div id="listScene" class="scene">
+            <h1>曲一覧</h1>
+
+            <input id="search" placeholder="検索（ひらがなOK）">
+            <button onclick="searchSongs()">検索</button>
+
+            <div class="artist-area">
+                <div class="artist-filter">
+                    <button onclick="toggleArtists()">作曲者で絞る ▼</button>
+                    <div id="artistList" class="hidden"></div>
+                </div>
+                <button onclick="render()">全表示</button>
+            </div>
+
+            <div id="list"></div>
+            <button onclick="show('home')">戻る</button>
+        </div>
+
+        <div id="random" class="scene">
+            <h1>ルーレット</h1>
+            <button class="roulette-all" onclick="rouletteAll()">🎲 全曲</button>
+            <button class="roulette-fav" onclick="rouletteFav()">⭐ お気に入り</button>
+            <div id="result"></div>
+            <button onclick="show('home')">戻る</button>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
